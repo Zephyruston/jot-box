@@ -1,0 +1,13 @@
+# jot-box 配置示例（占位符，不含真实凭据）
+# 保存到平台配置目录（由 directories 解析）：
+#   Linux:   $XDG_CONFIG_HOME/jot-box/config.toml（缺省 ~/.config/jot-box/config.toml）
+#   macOS:   ~/Library/Application Support/jot-box/config.toml
+#   Windows: %APPDATA%\jot-box\config\config.toml
+# 建议权限（Unix）：chmod 600
+
+app_id = "cli_xxxxxxxxxxxxxxxx"
+app_secret = "replace-with-your-app-secret"
+bitable_app_token = "bascnxxxxxxxxxxxxxxxxxxxx"
+bitable_table_id = "tblxxxxxxxxxxxxxx"
+
+# log_filter = "info"
