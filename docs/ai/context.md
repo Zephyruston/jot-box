@@ -6,7 +6,7 @@
 
 - 项目名称：`jot-box`。
 - 项目目标：个人灵感记录 TUI，飞书多维表格是唯一数据源；电脑端用 TUI，手机端直接用飞书读写同一张表。
-- 当前版本：`0.1.1`。
+- 当前版本：`0.1.2`。
 - 用户已确认需求：字段为正文、时间、状态（只记录 / 开工中 / 已完结）、置顶；支持搜索；接受全走飞书、不做本地存储；技术栈 `ratatui + crossterm + reqwest`。
 - 并发与写入策略：单人自用，不会同时在电脑与手机写同一条灵感；采用乐观并发（不加锁、不引入版本号或冲突合并，最后写入生效）；TUI 不做界面乐观更新，保存成功后再刷新。
 - 当前状态：规格集 `docs/specs/` 已确认（stable v1）；Phase 0 完成（一键注册、自动建表/共享、`.env`、live spike）；Phase 1 完成（只读列表，证据 E-003/E-004）；Phase 2 完成（新建灵感弹窗、写后刷新、保存失败保留正文，`make verify` 73 tests 通过；独立评审 codebuddy deepseek-v4.1-flash 两轮 PASS，有效问题已修复，证据 E-005）；Phase 3 完成（灵感管理与搜索，96 tests，独立评审修复与真实飞书 Demo，证据 MOD-002 E-002–E-004）；用户于 2026-12-23 回复“验收通过”（MOD-002 E-006）；`MOD-001 = verified`（accepted），`MOD-002 = verified`（accepted）；M0 / M1 与 Phase 0–3 全部完成，无待验收 Demo。R6 已关闭（2026-12-23）：本机已安装 `cargo-deny 0.22.3`，`chrono` 因 `RUSTSEC-2026-0543` 已由 `jiff` 替换（ADR-0001），`make security` 通过；剩余 3 条 `cargo audit` allowed warnings 来自 ratatui 0.29 传递依赖，见 `docs/specs/93-improvements-review.md`。
@@ -60,4 +60,4 @@
 - 首次配置向导：`ConfigError::Missing` 时在 TUI 内预填并编辑 4 个必填项（App Secret 掩码、`Enter` 下一项、`Ctrl+S` 保存、`Esc` 退出），保存保留 `log_filter` 并以 `0600` 原子写入；清屏后重新加载进入启动动画。`ui::render_setup` + `terminal::translate_setup_key` + `setup` 状态机，规格 12 §3.1/§3.3、30 §3.4/§6.7、70、72 与 README 同步。
 - 文档整理（2026-12-24）：README 当前状态同步为 `make verify` 122 tests，并补充启动动画与首次配置向导说明；新增「快速开始」（飞书应用/字段准备、构建启动、配置向导、手机端表单视图）；`config.example.toml` 权限由 `600` 调整为 `644`（真实配置仍由向导以 `0600` 写入）。验证 `~/.config/jot-box/config.toml` 可正常启动（真实 `records.search` 200，`q` 退出码 0）后删除仓库根目录遗留的 `.env`（代码已不再读取）。
 - 一键注册引导（2026-12-24）：改为纯 Rust 实现 `src/register.rs` 与 `jot-box --register [--force]`（`make register` 执行 `cargo run --release --locked -- --register`），设备授权、建应用/建表/字段、共享与配置写入全部在进程内完成，新增 8 个 wiremock/单测；移除 Python 注册脚本与 uv 前置；README 快速开始、Makefile、AGENTS 同步。
-- 发布分发（2026-12-24）：接入 cargo-dist 0.32.0（`dist-workspace.toml` + `.github/workflows/release.yml` + ADR-0003）；推送 `v*` tag 自动构建 macOS（arm64/x64）、Linux（arm64/x64）、Windows x64 归档与 shell/PowerShell 安装脚本并创建 GitHub Release；`Cargo.toml` 补充 `repository` 与 dist 元数据，README 增加下载/安装与发布说明。修复 macOS arm64 使用已退役 `macos-14` runner 的问题：通过 `github-custom-runners` 改用 `macos-15`，以 `v0.1.1` 发布。
+- 发布分发（2026-12-24）：接入 cargo-dist 0.32.0（`dist-workspace.toml` + `.github/workflows/release.yml` + ADR-0003）；推送 `v*` tag 自动构建 macOS（arm64/x64）、Linux（arm64/x64）、Windows x64 归档与 shell/PowerShell 安装脚本并创建 GitHub Release；`Cargo.toml` 补充 `repository` 与 dist 元数据，README 增加下载/安装与发布说明。修复 macOS arm64 使用已退役 `macos-14` runner 的问题：通过 `github-custom-runners` 改用 `macos-latest`（`macos-15` 排队过久），以 `v0.1.2` 发布。

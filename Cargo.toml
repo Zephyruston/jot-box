@@ -1,6 +1,6 @@
 [package]
 name = "jot-box"
-version = "0.1.1"
+version = "0.1.2"
 description = "A terminal idea recorder backed by Feishu Bitable."
 license = "MIT"
 repository = "https://github.com/Zephyruston/jot-box"
@@ -34,7 +34,7 @@ reqwest = { version = "0.13.5", default-features = false, features = ["json", "f
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 tempfile = "3.27.0"
-thiserror = "2.0.21"
+thiserror = "2.0.24"
 tokio = { version = "1.55.0", features = ["rt", "macros", "sync", "time"] }
 toml = "1.2.3"
 tracing = "0.1.45"
