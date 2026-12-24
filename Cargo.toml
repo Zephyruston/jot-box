@@ -1,6 +1,6 @@
 [package]
 name = "jot-box"
-version = "0.1.0"
+version = "0.1.1"
 description = "A terminal idea recorder backed by Feishu Bitable."
 license = "MIT"
 repository = "https://github.com/Zephyruston/jot-box"

@@ -13,7 +13,7 @@
 ## 决策
 
 - 使用 `cargo-dist` 0.32.0（CLI 为 `dist`）管理发布配置与 GitHub Actions 工作流：
-  - 根目录 `dist-workspace.toml` 声明目标三元组 `aarch64-apple-darwin`、`x86_64-apple-darwin`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-gnu`、`x86_64-pc-windows-msvc`，以及 `shell`、`powershell` 安装脚本。
+  - 根目录 `dist-workspace.toml` 声明目标三元组 `aarch64-apple-darwin`、`x86_64-apple-darwin`、`aarch64-unknown-linux-gnu`、`x86_64-unknown-linux-gnu`、`x86_64-pc-windows-msvc`，以及 `shell`、`powershell` 安装脚本；通过 `github-custom-runners` 将 `aarch64-apple-darwin` 固定到 `macos-15`（cargo-dist 默认的 `macos-14` 已于 2026-11-02 退役）。
   - `.github/workflows/release.yml` 由 `dist generate` 生成；推送 `v*` 版本 tag 时自动构建、上传产物并创建 GitHub Release。
   - `Cargo.toml` 保留 `publish = false`（不发布到 crates.io），通过 `[package.metadata.dist] dist = true` 明确允许 dist 发布二进制，并补充 `repository` 元数据。
 - 现有 `.github/workflows/ci.yml` 的校验与安全检查保持不变，发布流程独立在 `release.yml`。
