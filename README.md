@@ -4,6 +4,26 @@
 
 当前状态：核心功能已完成并验收（MOD-001、MOD-002 均为 `verified`），详见[交付看板](docs/delivery/README.md)。
 
+## 下载与安装
+
+从 [GitHub Releases](https://github.com/Zephyruston/jot-box/releases) 下载对应平台的二进制压缩包：macOS（Apple Silicon / Intel）、Linux（x86_64 / aarch64）、Windows（x86_64）。
+
+也可使用安装脚本：
+
+macOS / Linux：
+
+```bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Zephyruston/jot-box/releases/latest/download/jot-box-installer.sh | sh
+```
+
+Windows PowerShell：
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/Zephyruston/jot-box/releases/latest/download/jot-box-installer.ps1 | iex"
+```
+
+也可以按下方[快速开始](#快速开始)从源码构建。
+
 ## 特性
 
 - **终端内完成记录与管理**：查看列表、新建、编辑、循环切换状态、置顶、删除确认、搜索与帮助。
@@ -121,6 +141,10 @@ make verify  # check + fmt-check + lint + test + release build
 | `make test` | 运行全部测试 |
 | `make build` | 构建 release 二进制 |
 | `make security` | 运行 `cargo audit` 与 `cargo deny check`（需要 `make tools` 安装 `cargo-audit`、`cargo-deny`） |
+
+## 发布
+
+推送 SemVer tag（如 `v0.1.0`）会触发 `.github/workflows/release.yml`，由 [cargo-dist](https://axodotdev.github.io/cargo-dist/) 构建 macOS（Apple Silicon / Intel）、Linux（x86_64 / aarch64）、Windows（x86_64）归档及 shell / PowerShell 安装脚本，并创建 GitHub Release。配置位于 [`dist-workspace.toml`](dist-workspace.toml)；可用 `dist plan` 本地检查将要发布的产物。
 
 项目结构：
 

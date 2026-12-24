@@ -3,13 +3,22 @@ name = "jot-box"
 version = "0.1.0"
 description = "A terminal idea recorder backed by Feishu Bitable."
 license = "MIT"
+repository = "https://github.com/Zephyruston/jot-box"
 edition = "2024"
 publish = false
+
+[package.metadata.dist]
+dist = true
 
 [profile.release]
 codegen-units = 1
 lto = "thin"
 strip = "symbols"
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
 
 [lints.rust]
 unsafe_code = "forbid"
