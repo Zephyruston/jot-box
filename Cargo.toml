@@ -25,7 +25,7 @@ unsafe_code = "forbid"
 
 [dependencies]
 base64 = "0.23.1"
-crossterm = "0.28.1"
+crossterm = "0.29.0"
 directories = "6.0.0"
 flate2 = "1.1.11"
 jiff = "1.1.1"
